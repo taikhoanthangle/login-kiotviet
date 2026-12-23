@@ -1,0 +1,4000 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng dẫn tương tác: Đăng ký & Đăng nhập KiotViet (Tạp hóa)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   BASE & FLAGSMITH/HOWDYGO DEMO SHELL
+   ========================================================================== */
+:root {
+  --kv-blue: #0070F4;
+  --kv-blue-dark: #005AC3;
+  --kv-hero-blue: #3B5BFF;
+  --kv-green: #00B14F;
+  --kv-navy: #0F2342;
+  --kv-text: #1E293B;
+  --kv-muted: #64748B;
+  --kv-border: #E2E8F0;
+  --tour-accent: #0066FF;
+  --tour-accent-hover: #0052CC;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #F8FAFC;
+  color: var(--kv-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page Top Header */
+.demo-page-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--kv-border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.demo-page-header__inner {
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.demo-page-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-page-header__logo {
+  height: 30px;
+}
+
+.demo-page-header__divider {
+  width: 1px;
+  height: 20px;
+  background: var(--kv-border);
+}
+
+.demo-page-header__badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kv-blue);
+  background: #EFF6FF;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.demo-page-header__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.demo-page-header__hint {
+  font-size: 13px;
+  color: var(--kv-muted);
+}
+
+.demo-page-header__cta {
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--kv-blue);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+
+.demo-page-header__cta:hover {
+  background: var(--kv-blue-dark);
+}
+
+.demo-page-main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 12px 20px 48px;
+}
+
+.demo-intro {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.demo-intro h1 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--kv-navy);
+  letter-spacing: -0.02em;
+}
+
+.demo-intro p {
+  font-size: 13.5px;
+  color: var(--kv-muted);
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   OUTER DEMO FRAME (Flagsmith / HowdyGo Browser Chrome)
+   ========================================================================== */
+.hg-frame {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.hg-frame:fullscreen {
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0F172A;
+}
+
+.hg-chrome {
+  height: 42px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  user-select: none;
+}
+
+.hg-chrome__left,
+.hg-chrome__right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hg-chrome-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.hg-chrome-btn:hover:not(:disabled) {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.hg-chrome-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.hg-chrome__center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hg-url-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #475569;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  max-width: 460px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive Scaled 1440x900 Stage */
+.hg-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 900;
+  overflow: hidden;
+  background: #F1F5F9;
+}
+
+.hg-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 900px;
+  transform-origin: top left;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.kv-screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 1440px;
+  height: 900px;
+  overflow: hidden;
+}
+
+.kv-screen.is-active {
+  display: block;
+}
+
+/* ==========================================================================
+   SCREEN 1: KIOTVIET HOMEPAGE (1440x900)
+   ========================================================================== */
+#screen-home {
+  background: linear-gradient(180deg, #F3F5F9 0%, #F3F5F9 78%, #FFFFFF 78%, #FFFFFF 100%);
+}
+
+.kv-home-header {
+  height: 84px;
+  background: #FFFFFF;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #EEF2F6;
+}
+
+.kv-home-header__left,
+.kv-home-header__right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.kv-home-logo {
+  height: 44px;
+}
+
+.kv-home-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1E293B;
+}
+
+.kv-home-nav--secondary {
+  gap: 24px;
+  font-size: 14.5px;
+  color: #334155;
+}
+
+.kv-chev {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid #64748B;
+  border-bottom: 1.5px solid #64748B;
+  transform: rotate(45deg);
+  margin: 0 0 3px 4px;
+}
+
+.kv-home-sep {
+  width: 1px;
+  height: 22px;
+  background: #E2E8F0;
+}
+
+.kv-btn {
+  border: none;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
+}
+
+.kv-btn--ghost {
+  background: transparent;
+  color: #0F172A;
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 999px;
+}
+
+.kv-btn--ghost:hover {
+  background: #F1F5F9;
+}
+
+.kv-btn--blue-pill {
+  background: #3B5BFF;
+  color: #FFFFFF;
+  font-size: 15px;
+  padding: 10px 22px;
+  border-radius: 999px;
+}
+
+.kv-btn--blue-pill:hover {
+  background: #2A46E0;
+}
+
+.kv-home-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 46px 48px 36px;
+  position: relative;
+}
+
+.kv-home-hero__left {
+  width: 630px;
+}
+
+.kv-home-h1 {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #0F172A;
+  letter-spacing: -0.025em;
+}
+
+.kv-home-sub {
+  font-size: 19px;
+  color: #334155;
+  margin-top: 22px;
+  line-height: 1.5;
+  max-width: 580px;
+}
+
+.kv-home-ctas {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.kv-btn--hero-primary {
+  background: #3B5BFF;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 700;
+  height: 64px;
+  padding: 0 42px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(59, 91, 255, 0.25);
+}
+
+.kv-btn--hero-primary:hover {
+  background: #2A46E0;
+  transform: translateY(-1px);
+}
+
+.kv-btn--hero-secondary {
+  background: #FFFFFF;
+  color: #3B5BFF;
+  font-size: 19px;
+  font-weight: 700;
+  height: 64px;
+  padding: 0 14px 0 32px;
+  border-radius: 999px;
+  border: 1px solid #E2E8F0;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.kv-play-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #CBD5E1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kv-home-global {
+  margin-top: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  color: #334155;
+}
+
+.kv-home-hero__right {
+  position: relative;
+  width: 680px;
+  height: 440px;
+}
+
+.kv-hero-card {
+  position: absolute;
+  right: 0;
+  top: 24px;
+  width: 485px;
+  height: 310px;
+  border-radius: 26px;
+  background: radial-gradient(24.26% 60.42% at 65.62% 73.55%, #2E9DC5 0%, #B8E7F9 100%);
+  overflow: hidden;
+}
+
+.kv-hero-person {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kv-hero-orders-badge {
+  position: absolute;
+  left: 130px;
+  top: 46px;
+  width: 145px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  font-size: 10.5px;
+}
+
+.kv-hero-orders-title {
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.kv-hero-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  color: #64748B;
+  margin-top: 3px;
+}
+
+.kv-hero-order-row .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #3B5BFF;
+}
+
+.kv-hero-pos {
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: 465px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.14));
+}
+
+.kv-home-values-wrap {
+  padding: 18px 118px 0;
+}
+
+.kv-home-values {
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 36px 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+}
+
+.kv-val-item h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 8px;
+}
+
+.kv-val-item p {
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SCREEN 2: REGISTRATION STEP 1 - ACCOUNT MODAL (#screen-reg1)
+   ========================================================================== */
+.kv-reg1-layout {
+  display: grid;
+  grid-template-columns: 1fr 630px;
+  height: 100%;
+  background: #FFFFFF;
+}
+
+.kv-reg1-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kv-reg1-form-wrap {
+  width: 406px;
+}
+
+.kv-reg1-h {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--kv-navy);
+  letter-spacing: -0.02em;
+}
+
+.kv-reg1-sub {
+  font-size: 15px;
+  color: #475569;
+  margin-top: 8px;
+  margin-bottom: 28px;
+}
+
+.kv-reg1-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kv-input-box {
+  height: 54px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.kv-input-box:focus-within {
+  border-color: var(--kv-blue);
+  box-shadow: 0 0 0 3px rgba(0, 112, 244, 0.12);
+}
+
+.kv-input-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  color: #0F172A;
+  background: transparent;
+}
+
+.kv-input-box input::placeholder {
+  color: #94A3B8;
+}
+
+.kv-input-phone {
+  gap: 10px;
+}
+
+.kv-phone-prefix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #0F172A;
+  flex-shrink: 0;
+}
+
+.kv-flag-img {
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.kv-phone-divider {
+  width: 1px;
+  height: 22px;
+  background: #E2E8F0;
+}
+
+.kv-eye-btn {
+  border: none;
+  background: #F1F5F9;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.kv-captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kv-captcha-img-wrap {
+  width: 118px;
+  height: 54px;
+  border-radius: 12px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.kv-captcha-refresh {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kv-captcha-refresh:hover {
+  background: #F1F5F9;
+}
+
+.kv-captcha-input {
+  flex: 1;
+}
+
+.kv-terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #334155;
+  line-height: 1.45;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.kv-terms-row input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--kv-blue);
+  cursor: pointer;
+}
+
+.kv-terms-row a {
+  color: var(--kv-blue);
+  text-decoration: none;
+}
+
+.kv-reg1-submit {
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--kv-blue);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.15s;
+}
+
+.kv-reg1-submit:hover {
+  background: var(--kv-blue-dark);
+}
+
+.kv-reg1-support {
+  text-align: center;
+  font-size: 14px;
+  color: #475569;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kv-reg1-hotline {
+  color: var(--kv-blue);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kv-reg1-right {
+  position: relative;
+  padding: 24px 56px 24px 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.kv-reg1-visual {
+  position: relative;
+  width: 100%;
+  border-radius: 28px;
+  background-color: #0F172A;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.kv-reg1-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.65) 100%);
+}
+
+.kv-reg1-notif {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.88);
+  color: #0F172A;
+  padding: 14px 32px;
+  border-radius: 18px;
+  margin-bottom: 56px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.kv-reg1-notif-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #16A34A;
+  margin-bottom: 2px;
+}
+
+.kv-reg1-notif strong {
+  font-size: 20px;
+  letter-spacing: 0.03em;
+}
+
+.kv-reg1-visual-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.kv-reg1-visual-copy h3 {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.kv-reg1-visual-copy p {
+  font-size: 14.5px;
+  opacity: 0.9;
+  margin-top: 12px;
+}
+
+.kv-reg1-close {
+  position: absolute;
+  top: 28px;
+  right: 18px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  color: #475569;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   SCREEN 3: INDUSTRY SELECTION (#screen-reg2)
+   ========================================================================== */
+.kv-reg2-wrap {
+  padding: 36px 48px;
+  height: 100%;
+  background: #FFFFFF;
+}
+
+.kv-back-link {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--kv-navy);
+  cursor: pointer;
+}
+
+.kv-reg2-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--kv-navy);
+  margin-top: 44px;
+  margin-bottom: 48px;
+  letter-spacing: -0.02em;
+}
+
+.kv-accent-blue {
+  color: var(--kv-blue);
+}
+
+.kv-ind-grid {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr 1fr 1fr;
+  gap: 28px;
+}
+
+.kv-ind-group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: #0F172A;
+}
+
+.kv-ind-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.kv-ind-icon--blue { background: #E0F2FE; }
+.kv-ind-icon--orange { background: #FFEDD5; }
+.kv-ind-icon--purple { background: #F3E8FF; }
+.kv-ind-icon--green { background: #DCFCE7; }
+
+.kv-ind-subcols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.kv-ind-list {
+  list-style: none;
+  border-left: 1px solid #EEF2F6;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kv-ind-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #1E293B;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.kv-ind-item:hover {
+  background: #EFF6FF;
+  color: var(--kv-blue);
+}
+
+/* ==========================================================================
+   SCREEN 4: STORE SETUP (#screen-reg3)
+   ========================================================================== */
+.kv-reg3-wrap {
+  padding: 36px 48px;
+  height: 100%;
+  background: #FFFFFF;
+}
+
+.kv-reg3-center {
+  width: 580px;
+  margin: 56px auto 0;
+}
+
+.kv-reg3-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--kv-navy);
+  letter-spacing: -0.02em;
+}
+
+.kv-reg3-ind-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  font-size: 15px;
+  color: #334155;
+}
+
+.kv-ind-pill {
+  background: #EFF6FF;
+  color: #2563EB;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 999px;
+}
+
+.kv-link-blue {
+  border: none;
+  background: transparent;
+  color: #2563EB;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kv-reg3-form {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kv-input-box--lg {
+  height: 58px;
+}
+
+.kv-subdomain-preview {
+  font-size: 13.5px;
+  color: #475569;
+  margin-top: -8px;
+  padding-left: 4px;
+}
+
+.kv-subdomain-preview strong {
+  color: var(--kv-blue);
+}
+
+.kv-reg3-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.kv-select-floating {
+  height: 58px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kv-select-floating__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.kv-select-floating__lbl {
+  font-size: 11px;
+  color: #64748B;
+}
+
+.kv-select-floating__text strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.kv-chev-down {
+  color: #64748B;
+  font-size: 18px;
+  margin-top: -6px;
+}
+
+.kv-select-wrap {
+  height: 58px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.kv-select-native {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 15px;
+  color: #0F172A;
+  cursor: pointer;
+}
+
+.kv-reg3-submit {
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--kv-blue);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: background 0.15s;
+}
+
+.kv-reg3-submit:disabled {
+  background: #F1F5F9;
+  color: #CBD5E1;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   SCREEN 5: STORE READY (#screen-reg4)
+   ========================================================================== */
+.kv-reg4-wrap {
+  height: 100%;
+  background: radial-gradient(circle at 50% 25%, #F0F7FF 0%, #FFFFFF 60%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.kv-reg4-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: #E0F2FE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.kv-reg4-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--kv-navy);
+}
+
+.kv-reg4-sub {
+  font-size: 15.5px;
+  color: #475569;
+  margin-top: 10px;
+  margin-bottom: 28px;
+}
+
+.kv-cred-card {
+  width: 580px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+  text-align: left;
+}
+
+.kv-cred-row {
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.kv-cred-row:last-child {
+  border-bottom: none;
+}
+
+.kv-cred-lbl {
+  display: block;
+  font-size: 13px;
+  color: #64748B;
+  margin-bottom: 2px;
+}
+
+.kv-cred-val {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--kv-navy);
+}
+
+.kv-copy-btn {
+  border: none;
+  background: transparent;
+  color: #475569;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kv-copy-btn:hover {
+  background: #F1F5F9;
+  color: var(--kv-blue);
+}
+
+.kv-reg4-cta {
+  margin-top: 28px;
+  height: 52px;
+  padding: 0 36px;
+  border: none;
+  border-radius: 14px;
+  background: var(--kv-blue);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 112, 244, 0.25);
+}
+
+.kv-reg4-cta:hover {
+  background: var(--kv-blue-dark);
+}
+
+.kv-reg4-app-note {
+  font-size: 14px;
+  color: #475569;
+  margin-top: 26px;
+}
+
+.kv-app-badges {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.kv-app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  background: #FFFFFF;
+  text-align: left;
+  font-size: 18px;
+}
+
+.kv-app-badge small {
+  display: block;
+  font-size: 9px;
+  color: #64748B;
+}
+
+.kv-app-badge strong {
+  display: block;
+  font-size: 14px;
+  color: #0F172A;
+}
+
+/* ==========================================================================
+   SCREEN 6: STORE LOGIN (#screen-login)
+   ========================================================================== */
+.kv-login-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  background-image:
+    radial-gradient(circle at 72% 38%, rgba(56, 189, 248, 0.16), transparent 45%),
+    linear-gradient(160deg, #1F242D 0%, #11151C 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.kv-login-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('https://www.kiotviet.vn/images/v2/home/hero/fashionable-asian.webp') center/cover no-repeat;
+  opacity: 0.22;
+  filter: blur(2px);
+}
+
+.kv-login-card {
+  position: relative;
+  z-index: 2;
+  width: 440px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.kv-login-card__body {
+  padding: 32px 32px 26px;
+}
+
+.kv-login-logo {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.kv-login-logo img {
+  height: 36px;
+}
+
+.kv-login-input-wrap {
+  height: 44px;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+  transition: border-color 0.15s;
+}
+
+.kv-login-input-wrap:focus-within {
+  border-color: var(--kv-blue);
+  box-shadow: 0 0 0 2px rgba(0, 112, 244, 0.15);
+}
+
+.kv-login-input-wrap input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #0F172A;
+}
+
+.kv-login-opts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+
+.kv-login-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.kv-login-remember input {
+  width: 15px;
+  height: 15px;
+  accent-color: #3B5BFF;
+}
+
+.kv-login-forgot {
+  color: #3B5BFF;
+  text-decoration: none;
+}
+
+.kv-login-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.kv-login-btn {
+  height: 54px;
+  border: none;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kv-login-btn--manage {
+  background: #4361EE;
+}
+
+.kv-login-btn--manage:hover {
+  background: #3451D1;
+}
+
+.kv-login-btn--pos {
+  background: #00B14F;
+}
+
+.kv-login-btn--pos:hover {
+  background: #009944;
+}
+
+.kv-login-footer {
+  position: absolute;
+  bottom: 24px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #E2E8F0;
+  font-size: 13.5px;
+}
+
+.kv-login-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   SCREEN 7: ONBOARDING 3/3 (#screen-onboarding)
+   ========================================================================== */
+#screen-onboarding {
+  background: #F1F3F6;
+}
+
+.kv-onb-topbar {
+  height: 54px;
+  background: #FFFFFF;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.kv-onb-logo {
+  height: 30px;
+}
+
+.kv-onb-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.kv-onb-body {
+  position: relative;
+  height: calc(100% - 54px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kv-onb-card {
+  width: 440px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 28px 32px 32px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+.kv-onb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.kv-onb-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kv-onb-bar {
+  width: 140px;
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.kv-onb-bar__fill {
+  width: 100%;
+  height: 100%;
+  background: var(--kv-blue);
+}
+
+.kv-onb-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 18px;
+}
+
+.kv-onb-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 110px;
+}
+
+.kv-onb-opt {
+  height: 52px;
+  padding: 0 18px;
+  text-align: left;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  color: #1E293B;
+  cursor: pointer;
+}
+
+.kv-onb-opt.is-selected {
+  border-color: var(--kv-blue);
+  background: #EFF6FF;
+  color: var(--kv-blue);
+  font-weight: 600;
+}
+
+.kv-onb-submit {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 8px;
+  background: var(--kv-blue);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  padding: 0 18px;
+  cursor: pointer;
+}
+
+.kv-cskh-bubble {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.kv-cskh-text {
+  width: 290px;
+  background: #FFFFFF;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  color: #334155;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+.kv-cskh-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #E0F2FE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+/* ==========================================================================
+   SCREEN 8: MANAGEMENT DASHBOARD (#screen-dashboard)
+   ========================================================================== */
+#screen-dashboard {
+  background: #F1F5F9;
+}
+
+.kv-dash-utility {
+  height: 48px;
+  background: #FFFFFF;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kv-dash-logo {
+  height: 28px;
+}
+
+.kv-dash-util-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 13.5px;
+  color: #334155;
+}
+
+.kv-dash-user-pill {
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.kv-dash-nav {
+  height: 48px;
+  background: var(--kv-blue);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kv-dash-nav-items {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kv-dash-nav-items span {
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kv-dash-nav-items span.is-active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.kv-new-badge {
+  font-style: normal;
+  font-size: 10px;
+  background: #EF4444;
+  color: #FFFFFF;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.kv-dash-pos-btn {
+  border: none;
+  background: #FFFFFF;
+  color: var(--kv-blue);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.kv-dash-content {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 16px;
+  padding: 16px 24px;
+  height: calc(100% - 96px);
+}
+
+.kv-dash-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kv-dash-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+.kv-dash-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.kv-kpi-row {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 14px;
+}
+
+.kv-kpi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.kv-kpi-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kv-kpi-ico--blue { background: var(--kv-blue); }
+.kv-kpi-ico--orange { background: #F97316; }
+.kv-kpi-ico--green { background: #16A34A; }
+
+.kv-kpi-lbl {
+  display: block;
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.kv-kpi-num {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.kv-kpi-up {
+  font-style: normal;
+  font-size: 12.5px;
+  color: #16A34A;
+  font-weight: 700;
+}
+
+.kv-kpi-sub {
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+.kv-kpi-div {
+  width: 1px;
+  height: 44px;
+  background: #E2E8F0;
+}
+
+.kv-dash-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.kv-dash-card-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kv-rev-pill {
+  background: #EFF6FF;
+  color: var(--kv-blue);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 8px;
+}
+
+.kv-filter-pill {
+  font-size: 12.5px;
+  color: #475569;
+  border: 1px solid #E2E8F0;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.kv-chart-tabs {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid #F1F5F9;
+  margin-bottom: 16px;
+}
+
+.kv-chart-tab {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #64748B;
+  padding: 6px 0 10px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.kv-chart-tab.is-active {
+  color: var(--kv-blue);
+  border-bottom-color: var(--kv-blue);
+}
+
+.kv-bar-chart {
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 12px 8px 24px;
+  border-bottom: 1px solid #E2E8F0;
+  background-image: repeating-linear-gradient(to top, transparent, transparent 43px, #F1F5F9 44px);
+}
+
+.kv-bar-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+}
+
+.kv-bar-fill {
+  width: 68%;
+  max-width: 24px;
+  background: var(--kv-blue);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.35s ease;
+}
+
+.kv-bar-lbl {
+  position: absolute;
+  bottom: -22px;
+  font-size: 11px;
+  color: #64748B;
+}
+
+.kv-dash-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.kv-top-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kv-top-row {
+  display: grid;
+  grid-template-columns: 185px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #334155;
+}
+
+.kv-top-bar {
+  height: 8px;
+  background: #F1F5F9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.kv-top-bar i {
+  display: block;
+  height: 100%;
+  background: var(--kv-blue);
+  border-radius: 999px;
+}
+
+.kv-dash-side-card {
+  height: 100%;
+}
+
+.kv-side-alert {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  color: #334155;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F1F5F9;
+  margin-bottom: 14px;
+}
+
+.kv-side-heading {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.kv-activity-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.kv-activity-list li {
+  display: flex;
+  gap: 10px;
+}
+
+.kv-activity-list small {
+  display: block;
+  color: #94A3B8;
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.kv-act-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kv-blue);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.kv-dash-hotline {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  background: var(--kv-blue);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 112, 244, 0.35);
+}
+
+/* ==========================================================================
+   INTERACTIVE TOUR OVERLAYS (Flagsmith / HowdyGo Mechanics)
+   ========================================================================== */
+.hg-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: none;
+}
+
+.hg-spotlight.is-visible {
+  display: block;
+}
+
+/* Pulsing Hotspot Beacon */
+.hg-beacon {
+  position: absolute;
+  z-index: 25;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hg-beacon__dot {
+  position: relative;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tour-accent);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 0 18px rgba(0, 102, 255, 0.65);
+}
+
+.hg-beacon__halo {
+  position: absolute;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 102, 255, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.hg-beacon:hover .hg-beacon__halo {
+  transform: scale(1.75);
+}
+
+.hg-beacon__ripple {
+  position: absolute;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2.5px solid var(--tour-accent);
+  animation: hgRipple 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes hgRipple {
+  0% { transform: scale(0.35); opacity: 0.9; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+/* Floating Tooltip Popover Card (Flagsmith Style) */
+.hg-popover {
+  position: absolute;
+  z-index: 30;
+  width: 340px;
+  background: var(--tour-accent);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 16px 40px rgba(0, 56, 150, 0.35), 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.hg-popover__arrow {
+  position: absolute;
+  width: 18px;
+  height: 9px;
+  fill: var(--tour-accent);
+}
+
+.hg-popover__arrow.pos-top {
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hg-popover__arrow.pos-bottom {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.hg-popover__arrow.pos-left {
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+.hg-popover__arrow.pos-right {
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+.hg-popover__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.hg-popover__body {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.hg-popover__body code {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.hg-popover__footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.hg-popover__counter {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hg-popover__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hg-pop-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.hg-pop-icon-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.hg-pop-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.hg-pop-cta-btn {
+  height: 32px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+.hg-pop-cta-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Bottom-Left Chapters Pill & Popover */
+.hg-chapters-anchor {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 35;
+}
+
+.hg-chapters-pill {
+  position: relative;
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--tour-accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(0, 102, 255, 0.32);
+}
+
+.hg-chapters-pill:hover {
+  background: var(--tour-accent-hover);
+}
+
+.hg-chapters-badge {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+}
+
+.hg-chapters-badge.is-hidden {
+  display: none;
+}
+
+.hg-chapters-popover {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: 52px;
+  width: 340px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.18);
+  border: 1px solid #E2E8F0;
+}
+
+.hg-chapters-popover.is-open {
+  display: block;
+}
+
+.hg-chapters-popover__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14.5px;
+  margin-bottom: 10px;
+}
+
+.hg-chapters-bar {
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.hg-chapters-bar__fill {
+  height: 100%;
+  background: var(--tour-accent);
+  transition: width 0.25s ease;
+}
+
+.hg-chapters-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hg-chapter-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: #1E293B;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.hg-chapter-item:hover {
+  background: #F1F5F9;
+}
+
+.hg-chapter-item.is-current {
+  background: #EFF6FF;
+  color: var(--tour-accent);
+  font-weight: 700;
+}
+
+.hg-chapter-item.is-done span {
+  text-decoration: line-through;
+  color: #64748B;
+}
+
+.hg-chapter-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #CBD5E1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.hg-chapter-item.is-done .hg-chapter-check {
+  border-color: #16A34A;
+  color: #16A34A;
+  background: #F0FDF4;
+}
+
+/* End-of-Tour Completion Overlay */
+.hg-complete-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.hg-complete-backdrop.is-open {
+  display: flex;
+}
+
+.hg-complete-card {
+  width: 410px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 30px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+.hg-complete-emoji {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.hg-complete-card h3 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--kv-navy);
+}
+
+.hg-complete-card p {
+  font-size: 14px;
+  color: #475569;
+  margin: 10px 0 22px;
+  line-height: 1.55;
+}
+
+.hg-complete-btn {
+  display: block;
+  width: 100%;
+  height: 44px;
+  line-height: 44px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.hg-complete-btn--primary {
+  background: var(--tour-accent);
+  color: #FFFFFF;
+}
+
+.hg-complete-btn--primary:hover {
+  background: var(--tour-accent-hover);
+}
+
+.hg-complete-btn--secondary {
+  background: #F1F5F9;
+  color: #1E293B;
+}
+
+.hg-complete-btn--ghost {
+  background: transparent;
+  color: #475569;
+  margin-bottom: 0;
+}
+
+.hg-complete-btn--ghost:hover {
+  background: #F8FAFC;
+}
+
+/* Toast */
+.hg-toast {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 50;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.hg-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   BELOW-FOLD "MORE DEMOS" SHELF
+   ========================================================================== */
+.more-demos {
+  margin-top: 28px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.more-demos__head h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--kv-navy);
+}
+
+.more-demos__head p {
+  font-size: 13.5px;
+  color: var(--kv-muted);
+  margin-top: 4px;
+}
+
+.more-demos__grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.more-demo-card {
+  text-align: left;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+
+.more-demo-card:hover {
+  border-color: var(--kv-blue);
+  background: #EFF6FF;
+  transform: translateY(-2px);
+}
+
+.more-demo-card__num {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--kv-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.more-demo-card h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+
+.more-demo-card p {
+  font-size: 12.5px;
+  color: #64748B;
+  line-height: 1.45;
+}
+
+@media (max-width: 1024px) {
+  .more-demos__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .demo-page-header__hint {
+    display: none;
+  }
+}
+
+</style>
+</head>
+<body>
+  <!-- Page Header -->
+  <header class="demo-page-header">
+    <div class="demo-page-header__inner">
+      <div class="demo-page-header__brand">
+        <img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg?v=4dc78976" alt="KiotViet" class="demo-page-header__logo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+        <span class="kv-logo-fallback" style="display:none;">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M15 4C8.92 4 4 8.92 4 15s4.92 11 11 11V4z" fill="#0070F4"/><path d="M17 15l9-7.5v15L17 15z" fill="#00B14F"/></svg>
+          <strong>KiotViet</strong>
+        </span>
+        <span class="demo-page-header__divider"></span>
+        <span class="demo-page-header__badge">Hướng dẫn tương tác</span>
+      </div>
+      <div class="demo-page-header__meta">
+        <span class="demo-page-header__hint">Nhấn vào chấm sáng hoặc nút <strong>Tiếp theo</strong> để thực hành từng bước</span>
+        <a href="https://www.kiotviet.vn/" target="_blank" rel="noopener" class="demo-page-header__cta">Dùng thử KiotViet thật ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="demo-page-main">
+    <!-- Hero Intro Above Frame -->
+    <div class="demo-intro">
+      <h1>Hướng dẫn Đăng ký &amp; Đăng nhập KiotViet</h1>
+      <p>Thực hành trực tiếp toàn bộ quy trình tạo tài khoản dùng thử gian hàng <strong>Tạp hóa &amp; Siêu thị</strong> cho đến khi đăng nhập thành công vào màn hình Quản lý.</p>
+    </div>
+
+    <!-- Outer Demo Frame (Flagsmith / HowdyGo Style) -->
+    <section class="hg-frame" id="hgFrame">
+      <!-- Top Browser Chrome Bar -->
+      <div class="hg-chrome">
+        <div class="hg-chrome__left">
+          <button class="hg-chrome-btn" id="chromePrev" title="Bước trước (←)" aria-label="Bước trước">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
+          <button class="hg-chrome-btn" id="chromeNext" title="Bước tiếp theo (→)" aria-label="Bước tiếp theo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="hg-chrome__center">
+          <div class="hg-url-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="chromeUrlText">www.kiotviet.vn</span>
+          </div>
+        </div>
+
+        <div class="hg-chrome__right">
+          <button class="hg-chrome-btn" id="chromeRestart" title="Làm lại từ đầu" aria-label="Làm lại từ đầu">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+          <button class="hg-chrome-btn" id="chromeCopyLink" title="Sao chép liên kết bước này" aria-label="Sao chép liên kết">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <button class="hg-chrome-btn" id="chromeFullscreen" title="Toàn màn hình" aria-label="Toàn màn hình">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive 16:10 Stage Container -->
+      <div class="hg-viewport" id="hgViewport">
+        <div class="hg-stage" id="hgStage">
+
+          <!-- ============================================================
+               SCREEN 1: KIOTVIET HOMEPAGE (https://www.kiotviet.vn/)
+               ============================================================ -->
+          <div class="kv-screen is-active" id="screen-home">
+            <div class="kv-home-header">
+              <div class="kv-home-header__left">
+                <img src="https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg?v=4dc78976" alt="KiotViet" class="kv-home-logo" />
+                <nav class="kv-home-nav">
+                  <span>Giải pháp <i class="kv-chev"></i></span>
+                  <span>Ngành hàng <i class="kv-chev"></i></span>
+                  <span>Phí dịch vụ</span>
+                </nav>
+              </div>
+              <div class="kv-home-header__right">
+                <nav class="kv-home-nav kv-home-nav--secondary">
+                  <span>Khách hàng <i class="kv-chev"></i></span>
+                  <span>Hỗ trợ</span>
+                  <span>Tin tức <i class="kv-chev"></i></span>
+                  <span>Về KiotViet</span>
+                </nav>
+                <span class="kv-home-sep"></span>
+                <button class="kv-btn kv-btn--ghost" id="btnHomeLogin">Đăng nhập</button>
+                <button class="kv-btn kv-btn--blue-pill" id="btnHomeRegister">Đăng ký</button>
+              </div>
+            </div>
+
+            <div class="kv-home-hero">
+              <div class="kv-home-hero__left">
+                <h1 class="kv-home-h1">Phần mềm quản lý<br />bán hàng phổ biến nhất</h1>
+                <p class="kv-home-sub">300.000+ nhà kinh doanh sử dụng và 10.000+ nhà kinh doanh mới mỗi tháng.</p>
+                <div class="kv-home-ctas">
+                  <button class="kv-btn kv-btn--hero-primary" id="btnHeroTryFree">Dùng thử miễn phí</button>
+                  <button class="kv-btn kv-btn--hero-secondary" type="button">
+                    Khám phá
+                    <span class="kv-play-circle">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#3B5BFF"><polygon points="6,4 20,12 6,20"/></svg>
+                    </span>
+                  </button>
+                </div>
+                <div class="kv-home-global">
+                  <span class="kv-bulb">💡</span>
+                  <span>Phiên bản dành riêng cho Việt Kiều kinh doanh ở nước ngoài</span>
+                  <span class="kv-arrow-sm">›</span>
+                </div>
+              </div>
+
+              <div class="kv-home-hero__right">
+                <div class="kv-hero-card">
+                  <img src="https://www.kiotviet.vn/images/v2/home/hero/fashionable-asian.webp" alt="Chủ cửa hàng KiotViet" class="kv-hero-person" />
+                  <div class="kv-hero-orders-badge">
+                    <div class="kv-hero-orders-title">Orders</div>
+                    <div class="kv-hero-order-row"><span class="dot"></span><span>OSP-011</span><strong>268.000 đ</strong></div>
+                    <div class="kv-hero-order-row"><span class="dot"></span><span>OSP-012</span><strong>1.320.000 đ</strong></div>
+                    <div class="kv-hero-order-row"><span class="dot"></span><span>OSP-013</span><strong>479.000 đ</strong></div>
+                  </div>
+                </div>
+                <img src="https://www.kiotviet.vn/images/v2/home/hero/pos-retail.webp" alt="POS KiotViet" class="kv-hero-pos" />
+              </div>
+            </div>
+
+            <div class="kv-home-values-wrap">
+              <div class="kv-home-values">
+                <div class="kv-val-item">
+                  <h3>Đơn giản &amp; Dễ sử dụng</h3>
+                  <p>Giao diện đơn giản và thông minh.<br />Chỉ mất 15 phút làm quen.</p>
+                </div>
+                <div class="kv-val-item">
+                  <h3>Tiết kiệm chi phí</h3>
+                  <p>Miễn phí cài đặt, triển khai, nâng<br />cấp và hỗ trợ.</p>
+                </div>
+                <div class="kv-val-item">
+                  <h3>Phù hợp từng ngành hàng</h3>
+                  <p>Phù hợp cho hơn 20 ngành nghề<br />kinh doanh khác nhau.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 2: REGISTRATION STEP 1 - ACCOUNT MODAL (#screen1)
+               ============================================================ -->
+          <div class="kv-screen" id="screen-reg1">
+            <div class="kv-reg1-layout">
+              <div class="kv-reg1-left">
+                <div class="kv-reg1-form-wrap">
+                  <h2 class="kv-reg1-h">Tạo tài khoản dùng thử</h2>
+                  <p class="kv-reg1-sub">Dùng thử miễn phí trọn bộ tính năng.</p>
+
+                  <div class="kv-reg1-fields">
+                    <div class="kv-input-box" id="wrap-fullname">
+                      <input type="text" id="inputFullname" placeholder="Họ tên" autocomplete="off" />
+                    </div>
+
+                    <div class="kv-input-box kv-input-phone" id="wrap-phone">
+                      <div class="kv-phone-prefix">
+                        <img src="https://www.kiotviet.vn/icons/v2/flags/vn.svg" alt="VN" class="kv-flag-img" />
+                        <span>+84</span>
+                      </div>
+                      <span class="kv-phone-divider"></span>
+                      <input type="tel" id="inputPhone" placeholder="Số điện thoại (tên đăng nhập)" autocomplete="off" />
+                    </div>
+
+                    <div class="kv-input-box kv-input-pass" id="wrap-password">
+                      <input type="password" id="inputPassword" placeholder="Mật khẩu" autocomplete="off" />
+                      <button type="button" class="kv-eye-btn" id="toggleRegPass" aria-label="Hiện mật khẩu">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+
+                    <div class="kv-captcha-row" id="wrap-captcha">
+                      <div class="kv-captcha-img-wrap">
+                        <canvas id="captchaCanvas" width="116" height="52"></canvas>
+                      </div>
+                      <button type="button" class="kv-captcha-refresh" id="btnRefreshCaptcha" title="Tạo mã xác thực mới">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                      </button>
+                      <div class="kv-input-box kv-captcha-input">
+                        <input type="text" id="inputCaptcha" placeholder="Mã xác thực" maxlength="4" autocomplete="off" />
+                      </div>
+                    </div>
+
+                    <label class="kv-terms-row" id="wrap-terms">
+                      <input type="checkbox" id="inputTerms" />
+                      <span>Tôi đã đọc và đồng ý <a href="javascript:void(0)">Điều khoản sử dụng dịch vụ &amp; Chính sách bảo mật</a> của KiotViet.</span>
+                    </label>
+
+                    <button type="button" class="kv-reg1-submit" id="btnSubmitReg1">Tạo tài khoản</button>
+
+                    <div class="kv-reg1-support">
+                      Hỗ trợ đăng ký
+                      <span class="kv-reg1-hotline">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0070F4" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        1800 6162
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kv-reg1-right">
+                <div class="kv-reg1-visual" style="background-image: url('https://cdn-kvweb-website.kiotviet.vn/images/v2/dang-ky/hero-bg-poster.webp?v=79b3039e');">
+                  <div class="kv-reg1-visual-overlay"></div>
+                  <div class="kv-reg1-notif">
+                    <span class="kv-reg1-notif-label">NGÂN HÀNG · Bây giờ</span>
+                    <strong>ĐÃ NHẬN TIỀN</strong>
+                  </div>
+                  <div class="kv-reg1-visual-copy">
+                    <h3>Quản lý dễ dàng<br />Bán hàng hiệu quả</h3>
+                    <p>Hơn 300.000 nhà kinh doanh tin dùng KiotViet</p>
+                  </div>
+                </div>
+                <button type="button" class="kv-reg1-close" id="btnCloseReg1" aria-label="Đóng">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 3: REGISTRATION STEP 2 - INDUSTRY SELECTION (#screen2)
+               ============================================================ -->
+          <div class="kv-screen" id="screen-reg2">
+            <div class="kv-reg2-wrap">
+              <button type="button" class="kv-back-link" id="btnBackReg2">← Quay lại</button>
+              <h2 class="kv-reg2-title">Bạn kinh doanh <span class="kv-accent-blue">ngành hàng</span> nào?</h2>
+
+              <div class="kv-ind-grid">
+                <!-- Col 1: Bán buôn, bán lẻ (2 sub-columns) -->
+                <div class="kv-ind-group kv-ind-group--wide">
+                  <div class="kv-ind-group-head">
+                    <span class="kv-ind-icon kv-ind-icon--blue">🏪</span>
+                    <strong>Bán buôn, bán lẻ</strong>
+                  </div>
+                  <div class="kv-ind-subcols">
+                    <ul class="kv-ind-list">
+                      <li><button type="button" class="kv-ind-item" id="btnIndTapHoa" data-industry="Tạp hóa &amp; Siêu thị">Tạp hóa &amp; Siêu thị</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Điện tử &amp; Điện máy">Điện tử &amp; Điện máy</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Nông sản &amp; Thực phẩm">Nông sản &amp; Thực phẩm</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Xe &amp; Máy móc">Xe &amp; Máy móc</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Nội thất &amp; Gia dụng">Nội thất &amp; Gia dụng</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Sách &amp; Văn phòng phẩm">Sách &amp; Văn phòng phẩm</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Khác">Khác</button></li>
+                    </ul>
+                    <ul class="kv-ind-list">
+                      <li><button type="button" class="kv-ind-item" data-industry="Thời trang">Thời trang</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Vật liệu xây dựng">Vật liệu xây dựng</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Nhà thuốc">Nhà thuốc</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Mỹ phẩm">Mỹ phẩm</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Mẹ &amp; Bé">Mẹ &amp; Bé</button></li>
+                      <li><button type="button" class="kv-ind-item" data-industry="Hoa &amp; Quà tặng">Hoa &amp; Quà tặng</button></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Col 2: Ăn uống, giải trí -->
+                <div class="kv-ind-group">
+                  <div class="kv-ind-group-head">
+                    <span class="kv-ind-icon kv-ind-icon--orange">🍹</span>
+                    <strong>Ăn uống, giải trí</strong>
+                  </div>
+                  <ul class="kv-ind-list">
+                    <li><button type="button" class="kv-ind-item">Quán ăn</button></li>
+                    <li><button type="button" class="kv-ind-item">Cafe, Trà sữa</button></li>
+                    <li><button type="button" class="kv-ind-item">Karaoke, Bida</button></li>
+                    <li><button type="button" class="kv-ind-item">Bar, Pub &amp; Club</button></li>
+                    <li><button type="button" class="kv-ind-item">Căng tin &amp; Trạm dừng nghỉ</button></li>
+                    <li><button type="button" class="kv-ind-item">Nhà hàng</button></li>
+                  </ul>
+                </div>
+
+                <!-- Col 3: Sức khỏe, làm đẹp -->
+                <div class="kv-ind-group">
+                  <div class="kv-ind-group-head">
+                    <span class="kv-ind-icon kv-ind-icon--purple">💆</span>
+                    <strong>Sức khỏe, làm đẹp</strong>
+                  </div>
+                  <ul class="kv-ind-list">
+                    <li><button type="button" class="kv-ind-item">Thẩm mỹ viện</button></li>
+                    <li><button type="button" class="kv-ind-item">Hair Salon</button></li>
+                    <li><button type="button" class="kv-ind-item">Nail &amp; Mi</button></li>
+                    <li><button type="button" class="kv-ind-item">Phòng khám</button></li>
+                    <li><button type="button" class="kv-ind-item">Spa &amp; Massage</button></li>
+                    <li><button type="button" class="kv-ind-item">Gym, Yoga &amp; Pilates</button></li>
+                  </ul>
+                </div>
+
+                <!-- Col 4: Khách sạn, nhà nghỉ -->
+                <div class="kv-ind-group">
+                  <div class="kv-ind-group-head">
+                    <span class="kv-ind-icon kv-ind-icon--green">🏨</span>
+                    <strong>Khách sạn, nhà nghỉ</strong>
+                  </div>
+                  <ul class="kv-ind-list">
+                    <li><button type="button" class="kv-ind-item">Khách sạn</button></li>
+                    <li><button type="button" class="kv-ind-item">Homestay</button></li>
+                    <li><button type="button" class="kv-ind-item">Nhà nghỉ</button></li>
+                    <li><button type="button" class="kv-ind-item">Nhà trọ</button></li>
+                    <li><button type="button" class="kv-ind-item">Villa</button></li>
+                    <li><button type="button" class="kv-ind-item">Resort</button></li>
+                    <li><button type="button" class="kv-ind-item">Camping/Glamping</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 4: REGISTRATION STEP 3 - STORE SETUP (#screen3)
+               ============================================================ -->
+          <div class="kv-screen" id="screen-reg3">
+            <div class="kv-reg3-wrap">
+              <button type="button" class="kv-back-link" id="btnBackReg3">← Quay lại</button>
+              <div class="kv-reg3-center">
+                <h2 class="kv-reg3-title">Thiết lập <span class="kv-accent-blue">cửa hàng</span> của bạn</h2>
+
+                <div class="kv-reg3-ind-row">
+                  <span>Ngành hàng:</span>
+                  <span class="kv-ind-pill" id="selectedIndustryPill">Tạp hóa &amp; Siêu thị</span>
+                  <button type="button" class="kv-link-blue" id="btnChangeIndustry">Đổi</button>
+                </div>
+
+                <div class="kv-reg3-form">
+                  <div class="kv-input-box kv-input-box--lg" id="wrap-shopname">
+                    <input type="text" id="inputShopName" placeholder="Tên cửa hàng" autocomplete="off" />
+                  </div>
+                  <div class="kv-subdomain-preview" id="subdomainPreview" style="display:none;">
+                    Địa chỉ truy cập: <strong id="subdomainSlugText">taphoaminhan2026.kiotviet.vn</strong>
+                  </div>
+
+                  <div class="kv-reg3-row2">
+                    <div class="kv-select-floating">
+                      <img src="https://www.kiotviet.vn/icons/v2/flags/vn.svg" alt="VN" class="kv-flag-img" />
+                      <div class="kv-select-floating__text">
+                        <span class="kv-select-floating__lbl">Quốc gia đang kinh doanh</span>
+                        <strong>Việt Nam</strong>
+                      </div>
+                      <span class="kv-chev-down">⌄</span>
+                    </div>
+
+                    <div class="kv-select-wrap" id="wrap-region">
+                      <select id="selectRegion" class="kv-select-native">
+                        <option value="">Chọn khu vực</option>
+                        <option value="Thành phố Hà Nội">Thành phố Hà Nội</option>
+                        <option value="Thành phố Hồ Chí Minh">Thành phố Hồ Chí Minh</option>
+                        <option value="Thành phố Đà Nẵng">Thành phố Đà Nẵng</option>
+                        <option value="Thành phố Hải Phòng">Thành phố Hải Phòng</option>
+                        <option value="Thành phố Cần Thơ">Thành phố Cần Thơ</option>
+                        <option value="Tỉnh Bắc Ninh">Tỉnh Bắc Ninh</option>
+                        <option value="Tỉnh Bình Dương">Tỉnh Bình Dương</option>
+                        <option value="Tỉnh Đồng Nai">Tỉnh Đồng Nai</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button type="button" class="kv-reg3-submit" id="btnSubmitReg3" disabled>Hoàn tất thiết lập</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 5: REGISTRATION STEP 4 - STORE READY (#screen4)
+               ============================================================ -->
+          <div class="kv-screen" id="screen-reg4">
+            <div class="kv-reg4-wrap">
+              <div class="kv-reg4-icon">🏪</div>
+              <h2 class="kv-reg4-title">Cửa hàng của bạn đã <span class="kv-accent-blue">sẵn sàng</span></h2>
+              <p class="kv-reg4-sub">Lưu lại thông tin đăng nhập dưới đây để truy cập cho lần sau.</p>
+
+              <div class="kv-cred-card">
+                <div class="kv-cred-row">
+                  <div>
+                    <span class="kv-cred-lbl">Tên gian hàng</span>
+                    <strong class="kv-cred-val" id="readyStoreSlug">taphoaminhan2026</strong>
+                  </div>
+                  <button type="button" class="kv-copy-btn" data-copy="readyStoreSlug" title="Sao chép">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  </button>
+                </div>
+                <div class="kv-cred-row">
+                  <div>
+                    <span class="kv-cred-lbl">Tên đăng nhập</span>
+                    <strong class="kv-cred-val" id="readyUsername">0942967620</strong>
+                  </div>
+                  <button type="button" class="kv-copy-btn" data-copy="readyUsername" title="Sao chép">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  </button>
+                </div>
+                <div class="kv-cred-row">
+                  <div>
+                    <span class="kv-cred-lbl">Mật khẩu</span>
+                    <strong class="kv-cred-val" id="readyPassword">KiotViet@123</strong>
+                  </div>
+                  <button type="button" class="kv-copy-btn" data-copy="readyPassword" title="Sao chép">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="kv-reg4-cta" id="btnStartManage">Bắt đầu quản lý</button>
+
+              <p class="kv-reg4-app-note">Bạn muốn quản lý mọi lúc mọi nơi? Tải ứng dụng trên điện thoại</p>
+              <div class="kv-app-badges">
+                <div class="kv-app-badge"> <span><small>DOWNLOAD ON THE</small><strong>App Store</strong></span></div>
+                <div class="kv-app-badge">▶ <span><small>GET IT ON</small><strong>Google Play</strong></span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 6: STORE LOGIN (taphoaminhan2026.kiotviet.vn/man/#/login)
+               ============================================================ -->
+          <div class="kv-screen" id="screen-login">
+            <div class="kv-login-bg">
+              <div class="kv-login-overlay"></div>
+              <div class="kv-login-card">
+                <div class="kv-login-card__body">
+                  <div class="kv-login-logo">
+                    <img src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet" onerror="this.src='https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg?v=4dc78976'" />
+                  </div>
+
+                  <div class="kv-login-input-wrap" id="wrap-login-user">
+                    <input type="text" id="inputLoginUser" placeholder="Tên đăng nhập" autocomplete="off" />
+                  </div>
+
+                  <div class="kv-login-input-wrap kv-login-pass-wrap" id="wrap-login-pass">
+                    <input type="password" id="inputLoginPass" placeholder="Mật khẩu" autocomplete="off" />
+                    <button type="button" class="kv-eye-btn" id="toggleLoginPass" aria-label="Hiện mật khẩu">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="kv-login-opts">
+                    <label class="kv-login-remember">
+                      <input type="checkbox" checked />
+                      <span>Duy trì đăng nhập</span>
+                    </label>
+                    <a href="javascript:void(0)" class="kv-login-forgot">Quên mật khẩu?</a>
+                  </div>
+                </div>
+
+                <div class="kv-login-actions">
+                  <button type="button" class="kv-login-btn kv-login-btn--manage" id="btnLoginManage">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                    Quản lý
+                  </button>
+                  <button type="button" class="kv-login-btn kv-login-btn--pos" id="btnLoginPos">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                    Bán hàng
+                  </button>
+                </div>
+              </div>
+
+              <div class="kv-login-footer">
+                <span>📞 Hỗ trợ: 1900 6522</span>
+                <span class="kv-login-lang">
+                  <img src="https://www.kiotviet.vn/icons/v2/flags/vn.svg" alt="VN" class="kv-flag-img" />
+                  Tiếng Việt ⌄
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 7: ONBOARDING 3/3 (taphoaminhan2026.kiotviet.vn/man/#/onboarding)
+               ============================================================ -->
+          <div class="kv-screen" id="screen-onboarding">
+            <div class="kv-onb-topbar">
+              <img src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet" class="kv-onb-logo" onerror="this.src='https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg?v=4dc78976'" />
+              <div class="kv-onb-user">
+                <span id="onbUserPhone">0942967620</span>
+                <span class="kv-user-avatar">👤</span>
+              </div>
+            </div>
+
+            <div class="kv-onb-body">
+              <div class="kv-onb-card">
+                <div class="kv-onb-head">
+                  <span class="kv-onb-back">‹ Quay lại</span>
+                  <div class="kv-onb-progress">
+                    <div class="kv-onb-bar"><div class="kv-onb-bar__fill"></div></div>
+                    <span>3/3</span>
+                  </div>
+                </div>
+
+                <h2 class="kv-onb-title">Chọn phiên bản dùng thử</h2>
+
+                <div class="kv-onb-options">
+                  <button type="button" class="kv-onb-opt is-selected" id="optSampleData">
+                    Phiên bản có dữ liệu mẫu
+                  </button>
+                  <button type="button" class="kv-onb-opt" id="optEmptyData">
+                    Phiên bản không có dữ liệu mẫu
+                  </button>
+                </div>
+
+                <button type="button" class="kv-onb-submit" id="btnFinishOnboarding">Hoàn thành</button>
+              </div>
+
+              <div class="kv-cskh-bubble">
+                <div class="kv-cskh-text">Để làm quen với phần mềm, dữ liệu mẫu sẽ bao gồm Hoá đơn, Hàng hoá, Khách hàng... cho ngành Tạp hóa &amp; Siêu thị.</div>
+                <div class="kv-cskh-avatar">👩‍💼</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               SCREEN 8: MANAGEMENT DASHBOARD (taphoaminhan2026.kiotviet.vn/man/#/DashBoard)
+               ============================================================ -->
+          <div class="kv-screen" id="screen-dashboard">
+            <div class="kv-dash-utility">
+              <img src="https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg" alt="KiotViet" class="kv-dash-logo" onerror="this.src='https://cdn-kvweb-website.kiotviet.vn/images/v2/giai-phap/logos/kiotviet-logo-horizontal.svg?v=4dc78976'" />
+              <div class="kv-dash-util-right">
+                <span>🎧 Hỗ trợ</span>
+                <span>💬 Góp ý</span>
+                <span>⚙️</span>
+                <span class="kv-dash-user-pill" id="dashUserPhone">👤 0942967620</span>
+              </div>
+            </div>
+
+            <div class="kv-dash-nav">
+              <div class="kv-dash-nav-items">
+                <span class="is-active">Tổng quan</span>
+                <span>Hàng hóa</span>
+                <span>Mua hàng</span>
+                <span>Đơn hàng</span>
+                <span>Khách hàng</span>
+                <span>Nhân viên</span>
+                <span>Sổ quỹ</span>
+                <span>Báo cáo</span>
+                <span>Bán online</span>
+                <span>Thuế &amp; Kế toán <em class="kv-new-badge">Mới</em></span>
+              </div>
+              <button type="button" class="kv-dash-pos-btn">🛒 Bán hàng</button>
+            </div>
+
+            <div class="kv-dash-content" id="dashContent">
+              <div class="kv-dash-main">
+                <!-- Today's Summary -->
+                <div class="kv-dash-card">
+                  <h3 class="kv-dash-card-title">Kết quả bán hàng hôm nay</h3>
+                  <div class="kv-kpi-row">
+                    <div class="kv-kpi">
+                      <span class="kv-kpi-ico kv-kpi-ico--blue">$</span>
+                      <div>
+                        <span class="kv-kpi-lbl">Doanh thu</span>
+                        <strong class="kv-kpi-num">5,337,000</strong>
+                        <small class="kv-kpi-sub">1 hóa đơn</small>
+                      </div>
+                    </div>
+                    <div class="kv-kpi-div"></div>
+                    <div class="kv-kpi">
+                      <span class="kv-kpi-ico kv-kpi-ico--orange">↩</span>
+                      <div>
+                        <span class="kv-kpi-lbl">Trả hàng</span>
+                        <strong class="kv-kpi-num">0</strong>
+                        <small class="kv-kpi-sub">0 phiếu trả</small>
+                      </div>
+                    </div>
+                    <div class="kv-kpi-div"></div>
+                    <div class="kv-kpi">
+                      <span class="kv-kpi-ico kv-kpi-ico--green">↗</span>
+                      <div>
+                        <span class="kv-kpi-lbl">Doanh thu thuần</span>
+                        <strong class="kv-kpi-num">5,337,000 <em class="kv-kpi-up">+24.67%</em></strong>
+                        <small class="kv-kpi-sub">So với hôm qua</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Revenue Chart -->
+                <div class="kv-dash-card">
+                  <div class="kv-dash-card-head">
+                    <div class="kv-dash-card-head-left">
+                      <h3 class="kv-dash-card-title">Doanh thu thuần</h3>
+                      <span class="kv-rev-pill">99,818,000</span>
+                    </div>
+                    <span class="kv-filter-pill">Tháng này ⌄</span>
+                  </div>
+                  <div class="kv-chart-tabs">
+                    <button type="button" class="kv-chart-tab is-active" data-chart="day">Theo ngày</button>
+                    <button type="button" class="kv-chart-tab" data-chart="hour">Theo giờ</button>
+                    <button type="button" class="kv-chart-tab" data-chart="weekday">Theo thứ</button>
+                  </div>
+                  <div class="kv-bar-chart" id="dashBarChart"></div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="kv-dash-bottom-grid">
+                  <div class="kv-dash-card">
+                    <div class="kv-dash-card-head">
+                      <h3 class="kv-dash-card-title">Top 10 hàng bán chạy</h3>
+                      <span class="kv-filter-pill">Tháng này ⌄</span>
+                    </div>
+                    <div class="kv-top-list">
+                      <div class="kv-top-row"><span>Sữa tươi Vinamilk 1L</span><div class="kv-top-bar"><i style="width:88%"></i></div><strong>19.4 tr</strong></div>
+                      <div class="kv-top-row"><span>Mì Hảo Hảo Tôm Chua Cay (Thùng)</span><div class="kv-top-bar"><i style="width:72%"></i></div><strong>15.8 tr</strong></div>
+                      <div class="kv-top-row"><span>Nước ngọt Coca-Cola 1.5L</span><div class="kv-top-bar"><i style="width:54%"></i></div><strong>11.2 tr</strong></div>
+                    </div>
+                  </div>
+                  <div class="kv-dash-card">
+                    <div class="kv-dash-card-head">
+                      <h3 class="kv-dash-card-title">Top 10 khách mua nhiều nhất</h3>
+                      <span class="kv-filter-pill">Tháng này ⌄</span>
+                    </div>
+                    <div class="kv-top-list">
+                      <div class="kv-top-row"><span>Chị Lan (Khu A)</span><div class="kv-top-bar"><i style="width:82%"></i></div><strong>12.5 tr</strong></div>
+                      <div class="kv-top-row"><span>Anh Tuấn Tạp hóa</span><div class="kv-top-bar"><i style="width:65%"></i></div><strong>9.4 tr</strong></div>
+                      <div class="kv-top-row"><span>Khách lẻ tại quầy</span><div class="kv-top-bar"><i style="width:48%"></i></div><strong>6.8 tr</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Sidebar -->
+              <aside class="kv-dash-side">
+                <div class="kv-dash-card kv-dash-side-card">
+                  <div class="kv-side-alert">
+                    <span class="kv-side-alert-ico">📱</span>
+                    <div>Có <strong style="color:#16A34A">1</strong> hoạt động đăng nhập mới từ gian hàng <strong id="dashStoreNameText">Tạp hóa Minh An 2026</strong>.</div>
+                  </div>
+                  <h4 class="kv-side-heading">Hoạt động gần đây</h4>
+                  <ul class="kv-activity-list">
+                    <li><span class="kv-act-dot"></span><div><strong>Nguyễn Văn An</strong> vừa đăng nhập gian hàng<small>Vừa xong</small></div></li>
+                    <li><span class="kv-act-dot"></span><div>Khởi tạo thành công dữ liệu mẫu <strong>Tạp hóa &amp; Siêu thị</strong><small>1 phút trước</small></div></li>
+                    <li><span class="kv-act-dot"></span><div>Tạo hóa đơn mẫu <strong>HD000001</strong> trị giá 5,337,000đ<small>2 phút trước</small></div></li>
+                  </ul>
+                </div>
+              </aside>
+            </div>
+
+            <div class="kv-dash-hotline">📞 1900 6522</div>
+          </div>
+
+          <!-- ============================================================
+               INTERACTIVE TOUR OVERLAYS (Flagsmith / HowdyGo Style)
+               ============================================================ -->
+          <!-- Spotlight Cutout Layer -->
+          <div class="hg-spotlight" id="hgSpotlight"></div>
+
+          <!-- Pulsing Hotspot Beacon -->
+          <button type="button" class="hg-beacon" id="hgBeacon" aria-label="Nhấn để tiếp tục bước này">
+            <span class="hg-beacon__ripple"></span>
+            <span class="hg-beacon__halo"></span>
+            <span class="hg-beacon__dot"></span>
+          </button>
+
+          <!-- Floating Popover Card -->
+          <div class="hg-popover" id="hgPopover" role="dialog" aria-live="polite">
+            <svg class="hg-popover__arrow" id="hgPopoverArrow" viewBox="0 0 30 10"><polygon points="0,0 30,0 15,10"/></svg>
+            <div class="hg-popover__title" id="hgPopoverTitle"></div>
+            <div class="hg-popover__body" id="hgPopoverBody"></div>
+            <div class="hg-popover__footer">
+              <span class="hg-popover__counter" id="hgPopoverCounter">1 / 1</span>
+              <div class="hg-popover__controls" id="hgPopoverControls"></div>
+            </div>
+          </div>
+
+          <!-- Bottom-Left Chapters Pill & Popover -->
+          <div class="hg-chapters-anchor">
+            <div class="hg-chapters-popover" id="hgChaptersPopover">
+              <div class="hg-chapters-popover__head">
+                <strong>Các bước hướng dẫn</strong>
+                <span id="hgChaptersCount">1 / 5</span>
+              </div>
+              <div class="hg-chapters-bar"><div class="hg-chapters-bar__fill" id="hgChaptersBarFill"></div></div>
+              <ul class="hg-chapters-list" id="hgChaptersList"></ul>
+            </div>
+
+            <button type="button" class="hg-chapters-pill" id="hgChaptersPill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              <span id="hgChaptersPillLabel">1. Truy cập KiotViet</span>
+              <span class="hg-chapters-badge" id="hgChaptersBadge">4</span>
+            </button>
+          </div>
+
+          <!-- End-of-Tour Completion Modal -->
+          <div class="hg-complete-backdrop" id="hgCompleteModal">
+            <div class="hg-complete-card">
+              <div class="hg-complete-emoji">🎉</div>
+              <h3>Hoàn thành hướng dẫn!</h3>
+              <p>Bạn đã nắm trọn quy trình đăng ký gian hàng <strong>Tạp hóa &amp; Siêu thị</strong> và đăng nhập thành công vào KiotViet (<span id="completeStoreUrl">taphoaminhan2026.kiotviet.vn</span>).</p>
+              <a href="https://www.kiotviet.vn/" target="_blank" rel="noopener" class="hg-complete-btn hg-complete-btn--primary">Đăng ký KiotViet thật ngay</a>
+              <button type="button" class="hg-complete-btn hg-complete-btn--secondary" id="btnExploreDashboard">Xem màn hình Tổng quan</button>
+              <button type="button" class="hg-complete-btn hg-complete-btn--ghost" id="btnRestartTour">↻ Thực hành lại từ đầu</button>
+            </div>
+          </div>
+
+          <!-- Toast Notification -->
+          <div class="hg-toast" id="hgToast"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-Fold "More Demos / Chapters Quick Jump" Shelf (Like Flagsmith) -->
+    <section class="more-demos">
+      <div class="more-demos__head">
+        <h2>Chọn nhanh phần hướng dẫn</h2>
+        <p>Nhảy trực tiếp tới bất kỳ giai đoạn nào trong quy trình đăng ký &amp; đăng nhập KiotViet.</p>
+      </div>
+      <div class="more-demos__grid">
+        <button type="button" class="more-demo-card" data-jump-chapter="0">
+          <div class="more-demo-card__num">Chương 1</div>
+          <h3>🚀 Truy cập &amp; Mở đăng ký</h3>
+          <p>Từ trang chủ kiotviet.vn nhấn nút Dùng thử miễn phí.</p>
+        </button>
+        <button type="button" class="more-demo-card" data-jump-chapter="1">
+          <div class="more-demo-card__num">Chương 2</div>
+          <h3>📝 Tạo tài khoản dùng thử</h3>
+          <p>Nhập Họ tên, SĐT (tên đăng nhập), Mật khẩu &amp; Mã xác thực.</p>
+        </button>
+        <button type="button" class="more-demo-card" data-jump-chapter="2">
+          <div class="more-demo-card__num">Chương 3</div>
+          <h3>🏪 Thiết lập gian hàng Tạp hóa</h3>
+          <p>Chọn ngành Tạp hóa &amp; Siêu thị, đặt tên cửa hàng &amp; khu vực.</p>
+        </button>
+        <button type="button" class="more-demo-card" data-jump-chapter="3">
+          <div class="more-demo-card__num">Chương 4</div>
+          <h3>🔑 Đăng nhập gian hàng</h3>
+          <p>Lưu thông tin gian hàng, nhập SĐT/mật khẩu và bấm Quản lý.</p>
+        </button>
+        <button type="button" class="more-demo-card" data-jump-chapter="4">
+          <div class="more-demo-card__num">Chương 5</div>
+          <h3>📊 Vào màn hình Tổng quan</h3>
+          <p>Chọn phiên bản có dữ liệu mẫu và làm quen Dashboard bán hàng.</p>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+/* ==========================================================================
+   KIOTVIET INTERACTIVE TUTORIAL PROTOTYPE (Flagsmith / HowdyGo Style)
+   ========================================================================== */
+
+const CHAPTERS = [
+  { id: 0, icon: '🚀', title: '1. Truy cập KiotViet', short: 'Truy cập KiotViet' },
+  { id: 1, icon: '📝', title: '2. Tạo tài khoản dùng thử', short: 'Tạo tài khoản' },
+  { id: 2, icon: '🏪', title: '3. Thiết lập gian hàng Tạp hóa', short: 'Gian hàng Tạp hóa' },
+  { id: 3, icon: '🔑', title: '4. Đăng nhập gian hàng', short: 'Đăng nhập' },
+  { id: 4, icon: '📊', title: '5. Vào màn hình Tổng quan', short: 'Tổng quan' },
+];
+
+// State shared across all KiotViet screens (live user edits carry forward!)
+const state = {
+  fullname: 'Nguyễn Văn An',
+  phone: '0942967620',
+  password: 'KiotViet@123',
+  captchaCode: '8656',
+  industry: 'Tạp hóa & Siêu thị',
+  shopName: 'Tạp hóa Minh An 2026',
+  slug: 'taphoaminhan2026',
+  region: 'Thành phố Hà Nội',
+  stepIndex: 0,
+  visitedChapters: new Set([0]),
+  completedChapters: new Set(),
+};
+
+// 16 Guided Interactive Steps
+const STEPS = [
+  // CHAPTER 0: Homepage
+  {
+    chapter: 0,
+    screen: 'screen-home',
+    url: () => 'www.kiotviet.vn',
+    target: '#btnHeroTryFree',
+    spotlight: true,
+    placement: 'right',
+    title: '🚀 Bắt đầu đăng ký KiotViet',
+    body: 'Truy cập <code>kiotviet.vn</code>. Nhấn nút <strong>Dùng thử miễn phí</strong> (hoặc nút <strong>Đăng ký</strong> ở góc trên bên phải) để mở form tạo tài khoản mới.',
+    nextChapterLabel: '📝 Tạo tài khoản →',
+  },
+
+  // CHAPTER 1: Account Creation Modal (#screen1)
+  {
+    chapter: 1,
+    screen: 'screen-reg1',
+    url: () => 'www.kiotviet.vn',
+    target: '#wrap-fullname',
+    spotlight: false,
+    placement: 'right',
+    title: 'Nhập Họ tên chủ cửa hàng',
+    body: 'Nhập họ và tên của bạn vào ô <strong>Họ tên</strong> (ví dụ: <code>Nguyễn Văn An</code>). Bạn có thể tự gõ trực tiếp hoặc nhấn <strong>→</strong> để tự động điền mẫu.',
+    onEnter: () => {
+      document.getElementById('inputFullname').focus();
+    },
+    autoFill: () => {
+      const el = document.getElementById('inputFullname');
+      if (!el.value.trim()) el.value = state.fullname;
+      state.fullname = el.value.trim();
+    },
+  },
+  {
+    chapter: 1,
+    screen: 'screen-reg1',
+    url: () => 'www.kiotviet.vn',
+    target: '#wrap-phone',
+    spotlight: false,
+    placement: 'right',
+    title: 'Nhập Số điện thoại (Tên đăng nhập)',
+    body: 'Số điện thoại này sẽ được dùng làm <strong>Tên đăng nhập</strong> vào gian hàng. Thử nhập <code>0942967620</code> rồi chuyển sang bước tiếp theo.',
+    onEnter: () => {
+      const fn = document.getElementById('inputFullname');
+      if (!fn.value.trim()) fn.value = state.fullname;
+      document.getElementById('inputPhone').focus();
+    },
+    autoFill: () => {
+      const el = document.getElementById('inputPhone');
+      if (!el.value.trim()) el.value = state.phone;
+      state.phone = el.value.trim();
+    },
+  },
+  {
+    chapter: 1,
+    screen: 'screen-reg1',
+    url: () => 'www.kiotviet.vn',
+    target: '#wrap-password',
+    spotlight: false,
+    placement: 'right',
+    title: 'Tạo Mật khẩu đăng nhập',
+    body: 'Đặt mật khẩu dễ nhớ cho tài khoản quản trị (ví dụ: <code>KiotViet@123</code>). Bạn có thể bấm biểu tượng con mắt bên phải để kiểm tra mật khẩu.',
+    onEnter: () => {
+      ensureReg1UpTo('phone');
+      document.getElementById('inputPassword').focus();
+    },
+    autoFill: () => {
+      const el = document.getElementById('inputPassword');
+      if (!el.value.trim()) el.value = state.password;
+      state.password = el.value.trim();
+    },
+  },
+  {
+    chapter: 1,
+    screen: 'screen-reg1',
+    url: () => 'www.kiotviet.vn',
+    target: '#wrap-captcha',
+    spotlight: false,
+    placement: 'right',
+    title: 'Nhập Mã xác thực & Đồng ý điều khoản',
+    body: 'Nhập 4 chữ số hiển thị bên trái vào ô <strong>Mã xác thực</strong> (ví dụ: <code>8656</code>) và tick chọn <strong>Đồng ý Điều khoản sử dụng</strong>.',
+    onEnter: () => {
+      ensureReg1UpTo('password');
+      document.getElementById('inputCaptcha').focus();
+    },
+    autoFill: () => {
+      const cap = document.getElementById('inputCaptcha');
+      if (!cap.value.trim()) cap.value = state.captchaCode;
+      document.getElementById('inputTerms').checked = true;
+    },
+  },
+  {
+    chapter: 1,
+    screen: 'screen-reg1',
+    url: () => 'www.kiotviet.vn',
+    target: '#btnSubmitReg1',
+    spotlight: false,
+    placement: 'right',
+    title: 'Nhấn "Tạo tài khoản"',
+    body: 'Kiểm tra lại thông tin đã điền, sau đó nhấn nút <strong>Tạo tài khoản</strong> màu xanh để sang bước chọn ngành hàng kinh doanh.',
+    onEnter: () => {
+      ensureReg1UpTo('terms');
+    },
+    nextChapterLabel: '🏪 Chọn ngành hàng →',
+  },
+
+  // CHAPTER 2: Industry & Store Setup (#screen2, #screen3)
+  {
+    chapter: 2,
+    screen: 'screen-reg2',
+    url: () => 'www.kiotviet.vn',
+    target: '#btnIndTapHoa',
+    spotlight: true,
+    placement: 'right',
+    title: 'Chọn ngành "Tạp hóa & Siêu thị"',
+    body: 'Trong nhóm <strong>Bán buôn, bán lẻ</strong>, nhấn chọn mục đầu tiên <strong>Tạp hóa &amp; Siêu thị</strong> để KiotViet tối ưu giao diện cho cửa hàng tạp hóa.',
+  },
+  {
+    chapter: 2,
+    screen: 'screen-reg3',
+    url: () => 'www.kiotviet.vn',
+    target: '#wrap-shopname',
+    spotlight: false,
+    placement: 'bottom',
+    title: 'Đặt Tên cửa hàng của bạn',
+    body: 'Nhập tên gian hàng (ví dụ: <code>Tạp hóa Minh An 2026</code>). Hệ thống sẽ tự tạo địa chỉ truy cập <code>taphoaminhan2026.kiotviet.vn</code> ngay bên dưới.',
+    onEnter: () => {
+      document.getElementById('selectedIndustryPill').textContent = state.industry;
+      document.getElementById('inputShopName').focus();
+    },
+    autoFill: () => {
+      const el = document.getElementById('inputShopName');
+      if (!el.value.trim()) el.value = state.shopName;
+      updateShopSlug(el.value);
+    },
+  },
+  {
+    chapter: 2,
+    screen: 'screen-reg3',
+    url: () => 'www.kiotviet.vn',
+    target: '#wrap-region',
+    spotlight: false,
+    placement: 'bottom',
+    title: 'Chọn Khu vực kinh doanh',
+    body: 'Quốc gia mặc định là <strong>Việt Nam</strong>. Nhấn vào ô <strong>Chọn khu vực</strong> để chọn Tỉnh/Thành phố (ví dụ: <code>Thành phố Hà Nội</code>).',
+    onEnter: () => {
+      const el = document.getElementById('inputShopName');
+      if (!el.value.trim()) el.value = state.shopName;
+      updateShopSlug(el.value);
+    },
+    autoFill: () => {
+      const sel = document.getElementById('selectRegion');
+      if (!sel.value) sel.value = state.region;
+      state.region = sel.value;
+      updateReg3ButtonState();
+    },
+  },
+  {
+    chapter: 2,
+    screen: 'screen-reg3',
+    url: () => 'www.kiotviet.vn',
+    target: '#btnSubmitReg3',
+    spotlight: false,
+    placement: 'top',
+    title: 'Hoàn tất thiết lập gian hàng',
+    body: 'Khi tên cửa hàng và khu vực hợp lệ, nút <strong>Hoàn tất thiết lập</strong> sẽ sáng xanh. Nhấn vào đây để hệ thống khởi tạo gian hàng của bạn!',
+    onEnter: () => {
+      const el = document.getElementById('inputShopName');
+      if (!el.value.trim()) el.value = state.shopName;
+      updateShopSlug(el.value);
+      const sel = document.getElementById('selectRegion');
+      if (!sel.value) sel.value = state.region;
+      updateReg3ButtonState();
+    },
+    nextChapterLabel: '🔑 Khởi tạo gian hàng →',
+  },
+
+  // CHAPTER 3: Store Ready & Login (#screen4, #screen-login)
+  {
+    chapter: 3,
+    screen: 'screen-reg4',
+    url: () => 'www.kiotviet.vn',
+    target: '#btnStartManage',
+    spotlight: false,
+    placement: 'right',
+    title: '🎉 Cửa hàng đã sẵn sàng!',
+    body: 'Bạn có thể bấm biểu tượng sao chép để lưu lại <strong>Tên gian hàng</strong>, <strong>Tên đăng nhập</strong> và <strong>Mật khẩu</strong>. Nhấn <strong>Bắt đầu quản lý</strong> để tới màn hình đăng nhập.',
+    onEnter: () => {
+      syncCredentialsToScreens();
+    },
+  },
+  {
+    chapter: 3,
+    screen: 'screen-login',
+    url: () => `${state.slug}.kiotviet.vn/man/#/login`,
+    target: '#wrap-login-user',
+    spotlight: false,
+    placement: 'right',
+    title: 'Đăng nhập: Nhập Tên đăng nhập',
+    body: 'Tại trang đăng nhập gian hàng <code>' + 'taphoaminhan2026.kiotviet.vn' + '</code>, nhập số điện thoại đã đăng ký (<code>0942967620</code>) vào ô <strong>Tên đăng nhập</strong>.',
+    onEnter: () => {
+      document.getElementById('inputLoginUser').focus();
+    },
+    autoFill: () => {
+      const el = document.getElementById('inputLoginUser');
+      if (!el.value.trim()) el.value = state.phone;
+    },
+  },
+  {
+    chapter: 3,
+    screen: 'screen-login',
+    url: () => `${state.slug}.kiotviet.vn/man/#/login`,
+    target: '#wrap-login-pass',
+    spotlight: false,
+    placement: 'right',
+    title: 'Nhập Mật khẩu gian hàng',
+    body: 'Nhập mật khẩu bạn vừa tạo (<code>KiotViet@123</code>). Ô <strong>Duy trì đăng nhập</strong> được tích sẵn để lần sau vào nhanh hơn.',
+    onEnter: () => {
+      const u = document.getElementById('inputLoginUser');
+      if (!u.value.trim()) u.value = state.phone;
+      document.getElementById('inputLoginPass').focus();
+    },
+    autoFill: () => {
+      const p = document.getElementById('inputLoginPass');
+      if (!p.value.trim()) p.value = state.password;
+    },
+  },
+  {
+    chapter: 3,
+    screen: 'screen-login',
+    url: () => `${state.slug}.kiotviet.vn/man/#/login`,
+    target: '#btnLoginManage',
+    spotlight: false,
+    placement: 'bottom',
+    title: 'Nhấn nút "Quản lý" để đăng nhập',
+    body: 'Chọn <strong>Quản lý</strong> (màu xanh dương) để vào trang báo cáo, hàng hóa &amp; thiết lập cửa hàng. Nút <strong>Bán hàng</strong> (màu xanh lá) dành cho màn hình thu ngân POS.',
+    onEnter: () => {
+      const u = document.getElementById('inputLoginUser');
+      if (!u.value.trim()) u.value = state.phone;
+      const p = document.getElementById('inputLoginPass');
+      if (!p.value.trim()) p.value = state.password;
+    },
+    nextChapterLabel: '📊 Vào màn hình quản lý →',
+  },
+
+  // CHAPTER 4: Onboarding & Management Dashboard
+  {
+    chapter: 4,
+    screen: 'screen-onboarding',
+    url: () => `${state.slug}.kiotviet.vn/man/#/onboarding`,
+    target: '#btnFinishOnboarding',
+    spotlight: false,
+    placement: 'right',
+    title: 'Chọn phiên bản có dữ liệu mẫu',
+    body: 'Lần đầu đăng nhập, KiotViet cho phép chọn <strong>Phiên bản có dữ liệu mẫu</strong> (có sẵn hàng hóa, hóa đơn ngành Tạp hóa) để dễ làm quen. Nhấn <strong>Hoàn thành</strong> để vào Tổng quan!',
+    onEnter: () => {
+      syncCredentialsToScreens();
+    },
+  },
+  {
+    chapter: 4,
+    screen: 'screen-dashboard',
+    url: () => `${state.slug}.kiotviet.vn/man/#/DashBoard`,
+    target: '.kv-dash-nav-items span.is-active',
+    spotlight: false,
+    placement: 'bottom',
+    title: '✅ Đăng nhập thành công!',
+    body: 'Chúc mừng bạn đã vào màn hình <strong>Tổng quan</strong> của gian hàng <strong>Tạp hóa &amp; Siêu thị</strong>! Tại đây bạn xem ngay doanh thu hôm nay, biểu đồ doanh thu thuần và top hàng bán chạy.',
+    onEnter: () => {
+      syncCredentialsToScreens();
+      renderDashboardChart('day');
+    },
+    nextChapterLabel: '🎉 Hoàn tất hướng dẫn →',
+  },
+];
+
+// ==========================================================================
+// HELPERS
+// ==========================================================================
+function toSlug(str) {
+  return (str || 'taphoaminhan2026')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'd')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '') || 'taphoaminhan2026';
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('hgToast');
+  toast.textContent = msg;
+  toast.classList.add('is-visible');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+}
+
+function drawCaptcha(code) {
+  const canvas = document.getElementById('captchaCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#F1F5F9';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle noise lines
+  for (let i = 0; i < 4; i++) {
+    ctx.strokeStyle = 'rgba(15, 35, 66, 0.14)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * 20, Math.random() * 52);
+    ctx.lineTo(90 + Math.random() * 26, Math.random() * 52);
+    ctx.stroke();
+  }
+
+  ctx.font = 'italic 800 30px Georgia, serif';
+  ctx.fillStyle = '#0F2E6B';
+  for (let i = 0; i < code.length; i++) {
+    ctx.save();
+    const x = 16 + i * 22;
+    const y = 36 + (i % 2 === 0 ? -2 : 3);
+    ctx.translate(x, y);
+    ctx.rotate((i % 2 === 0 ? -0.14 : 0.12));
+    ctx.fillText(code[i], 0, 0);
+    ctx.restore();
+  }
+}
+
+function ensureReg1UpTo(stage) {
+  const fn = document.getElementById('inputFullname');
+  const ph = document.getElementById('inputPhone');
+  const pw = document.getElementById('inputPassword');
+  const cp = document.getElementById('inputCaptcha');
+  const tm = document.getElementById('inputTerms');
+  if (!fn.value.trim()) fn.value = state.fullname;
+  if (stage === 'phone' || stage === 'password' || stage === 'terms') {
+    if (!ph.value.trim()) ph.value = state.phone;
+  }
+  if (stage === 'password' || stage === 'terms') {
+    if (!pw.value.trim()) pw.value = state.password;
+  }
+  if (stage === 'terms') {
+    if (!cp.value.trim()) cp.value = state.captchaCode;
+    tm.checked = true;
+  }
+}
+
+function updateShopSlug(name) {
+  state.shopName = name.trim() || 'Tạp hóa Minh An 2026';
+  state.slug = toSlug(state.shopName);
+  const preview = document.getElementById('subdomainPreview');
+  const slugText = document.getElementById('subdomainSlugText');
+  if (name.trim()) {
+    preview.style.display = 'block';
+    slugText.textContent = `${state.slug}.kiotviet.vn`;
+  } else {
+    preview.style.display = 'none';
+  }
+  updateReg3ButtonState();
+}
+
+function updateReg3ButtonState() {
+  const nameVal = document.getElementById('inputShopName').value.trim();
+  const regionVal = document.getElementById('selectRegion').value;
+  document.getElementById('btnSubmitReg3').disabled = !(nameVal && regionVal);
+}
+
+function syncCredentialsToScreens() {
+  document.getElementById('readyStoreSlug').textContent = state.slug;
+  document.getElementById('readyUsername').textContent = state.phone;
+  document.getElementById('readyPassword').textContent = state.password;
+  document.getElementById('onbUserPhone').textContent = state.phone;
+  document.getElementById('dashUserPhone').textContent = `👤 ${state.phone}`;
+  document.getElementById('dashStoreNameText').textContent = state.shopName;
+  document.getElementById('completeStoreUrl').textContent = `${state.slug}.kiotviet.vn`;
+}
+
+// Dashboard Interactive Chart
+const CHART_DATA = {
+  day: [
+    ['01', 22], ['02', 28], ['03', 30], ['04', 22], ['05', 20], ['06', 23],
+    ['07', 35], ['08', 40], ['09', 29], ['10', 33], ['11', 37], ['12', 20],
+    ['13', 16], ['14', 44], ['15', 30], ['16', 26], ['17', 30], ['18', 35],
+    ['19', 38], ['20', 38], ['21', 32], ['22', 30], ['23', 37],
+  ],
+  hour: [
+    ['07h', 18], ['09h', 46], ['11h', 62], ['13h', 34], ['15h', 41],
+    ['17h', 78], ['19h', 69], ['21h', 44],
+  ],
+  weekday: [
+    ['T2', 42], ['T3', 48], ['T4', 52], ['T5', 45], ['T6', 64], ['T7', 85], ['CN', 78],
+  ],
+};
+
+function renderDashboardChart(mode) {
+  const container = document.getElementById('dashBarChart');
+  const rows = CHART_DATA[mode] || CHART_DATA.day;
+  container.innerHTML = rows
+    .map(
+      ([lbl, pct]) => `
+      <div class="kv-bar-col">
+        <div class="kv-bar-fill" style="height:${pct}%"></div>
+        <span class="kv-bar-lbl">${lbl}</span>
+      </div>`
+    )
+    .join('');
+}
+
+// ==========================================================================
+// TOUR ENGINE (Responsive Scaling + Spotlight + Beacon + Popover + Chapters)
+// ==========================================================================
+function scaleStage() {
+  const vp = document.getElementById('hgViewport');
+  const stage = document.getElementById('hgStage');
+  const scale = vp.clientWidth / 1440;
+  stage.style.transform = `scale(${scale})`;
+}
+
+function getTargetRectInStage(selector) {
+  const stage = document.getElementById('hgStage');
+  const target = document.querySelector(selector);
+  if (!target) return { left: 720, top: 450, width: 100, height: 48 };
+  const stageRect = stage.getBoundingClientRect();
+  const tRect = target.getBoundingClientRect();
+  const scale = stageRect.width / 1440;
+  return {
+    left: (tRect.left - stageRect.left) / scale,
+    top: (tRect.top - stageRect.top) / scale,
+    width: tRect.width / scale,
+    height: tRect.height / scale,
+  };
+}
+
+function renderStep(index) {
+  if (index < 0) index = 0;
+  if (index >= STEPS.length) {
+    openCompleteModal();
+    return;
+  }
+
+  state.stepIndex = index;
+  const step = STEPS[index];
+  state.visitedChapters.add(step.chapter);
+
+  // Mark previous chapters completed
+  for (let c = 0; c < step.chapter; c++) {
+    state.completedChapters.add(c);
+  }
+
+  // Close completion modal if open
+  document.getElementById('hgCompleteModal').classList.remove('is-open');
+
+  // Switch active screen
+  document.querySelectorAll('.kv-screen').forEach((s) => s.classList.remove('is-active'));
+  document.getElementById(step.screen).classList.add('is-active');
+
+  // Update Chrome URL & nav buttons
+  document.getElementById('chromeUrlText').textContent = step.url();
+  document.getElementById('chromePrev').disabled = index === 0;
+  document.getElementById('chromeNext').disabled = false;
+
+  // Step hook
+  if (step.onEnter) step.onEnter();
+
+  // Compute target geometry synchronously after screen becomes active
+  positionOverlayForStep(step, index);
+  renderChaptersUI();
+}
+
+function positionOverlayForStep(step, index) {
+  scaleStage();
+  const rect = getTargetRectInStage(step.target);
+
+  // Position Beacon cleanly near the right edge of wide buttons/inputs so it never hides text
+  const bx = rect.width > 160 ? rect.left + rect.width - 22 : rect.left + rect.width / 2;
+  const by = rect.top + rect.height / 2;
+
+  const beacon = document.getElementById('hgBeacon');
+  beacon.style.left = `${bx}px`;
+  beacon.style.top = `${by}px`;
+  beacon.style.display = 'flex';
+
+  // Spotlight cutout (Flagsmith style)
+  const spotlight = document.getElementById('hgSpotlight');
+  if (step.spotlight) {
+    const pad = 8;
+    const x1 = Math.max(0, rect.left - pad);
+    const y1 = Math.max(0, rect.top - pad);
+    const x2 = Math.min(1440, rect.left + rect.width + pad);
+    const y2 = Math.min(900, rect.top + rect.height + pad);
+    spotlight.style.background = 'rgba(15, 23, 42, 0.36)';
+    spotlight.style.clipPath = `polygon(0% 0%, 0% 100%, ${x1}px 100%, ${x1}px ${y1}px, ${x2}px ${y1}px, ${x2}px ${y2}px, ${x1}px ${y2}px, ${x1}px 100%, 100% 100%, 100% 0%)`;
+    spotlight.classList.add('is-visible');
+  } else {
+    spotlight.classList.remove('is-visible');
+    spotlight.style.clipPath = 'none';
+  }
+
+  // Populate & position Popover
+  const popover = document.getElementById('hgPopover');
+  const arrow = document.getElementById('hgPopoverArrow');
+  document.getElementById('hgPopoverTitle').textContent = step.title;
+
+  let bodyHtml = step.body;
+  if (step.screen === 'screen-login') {
+    bodyHtml = bodyHtml
+      .replace('taphoaminhan2026.kiotviet.vn', `${state.slug}.kiotviet.vn`)
+      .replace('0942967620', state.phone)
+      .replace('KiotViet@123', state.password);
+  }
+  document.getElementById('hgPopoverBody').innerHTML = bodyHtml;
+
+  const chapterSteps = STEPS.filter((s) => s.chapter === step.chapter);
+  const posInChapter = chapterSteps.indexOf(step) + 1;
+  document.getElementById('hgPopoverCounter').textContent = `${posInChapter} / ${chapterSteps.length}`;
+
+  const controls = document.getElementById('hgPopoverControls');
+  if (step.nextChapterLabel) {
+    controls.innerHTML = `
+      ${index > 0 ? '<button type="button" class="hg-pop-icon-btn" data-action="prev" aria-label="Quay lại">←</button>' : ''}
+      <button type="button" class="hg-pop-cta-btn" data-action="next">${step.nextChapterLabel}</button>
+    `;
+  } else {
+    controls.innerHTML = `
+      <button type="button" class="hg-pop-icon-btn" data-action="prev" ${index === 0 ? 'disabled' : ''} aria-label="Quay lại">←</button>
+      <button type="button" class="hg-pop-icon-btn" data-action="next" aria-label="Tiếp theo">→</button>
+    `;
+  }
+
+  popover.style.display = 'block';
+  const popW = popover.offsetWidth || 340;
+  const popH = popover.offsetHeight || 165;
+
+  let left = rect.left + rect.width + 32;
+  let top = by - popH / 2;
+  let arrowClass = 'pos-right';
+
+  if (step.placement === 'right') {
+    left = rect.left + rect.width + 32;
+    top = by - popH / 2;
+    arrowClass = 'pos-right';
+    if (left + popW > 1410) {
+      left = rect.left - popW - 32;
+      arrowClass = 'pos-left';
+    }
+  } else if (step.placement === 'bottom') {
+    left = bx - popW / 2;
+    top = rect.top + rect.height + 28;
+    arrowClass = 'pos-bottom';
+  } else if (step.placement === 'top') {
+    left = bx - popW / 2;
+    top = rect.top - popH - 28;
+    arrowClass = 'pos-top';
+  }
+
+  left = Math.max(20, Math.min(1440 - popW - 20, left));
+  top = Math.max(20, Math.min(880 - popH, top));
+
+  popover.style.left = `${left}px`;
+  popover.style.top = `${top}px`;
+  arrow.className = `hg-popover__arrow ${arrowClass}`;
+}
+
+function nextStep() {
+  const current = STEPS[state.stepIndex];
+  if (current.autoFill) current.autoFill();
+
+  // Authentic brief loading animation on Step 10 ("Hoàn tất thiết lập")
+  if (current.target === '#btnSubmitReg3') {
+    const btn = document.getElementById('btnSubmitReg3');
+    btn.textContent = 'Đang khởi tạo gian hàng…';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Hoàn tất thiết lập';
+      btn.disabled = false;
+      renderStep(state.stepIndex + 1);
+    }, 550);
+    return;
+  }
+
+  renderStep(state.stepIndex + 1);
+}
+
+function prevStep() {
+  if (state.stepIndex > 0) {
+    renderStep(state.stepIndex - 1);
+  }
+}
+
+function openCompleteModal() {
+  CHAPTERS.forEach((c) => state.completedChapters.add(c.id));
+  renderChaptersUI();
+  document.getElementById('hgBeacon').style.display = 'none';
+  document.getElementById('hgPopover').style.display = 'none';
+  document.getElementById('hgSpotlight').classList.remove('is-visible');
+  document.getElementById('hgCompleteModal').classList.add('is-open');
+}
+
+function jumpToChapter(chapterId) {
+  const idx = STEPS.findIndex((s) => s.chapter === chapterId);
+  if (idx !== -1) {
+    // Ensure prior fields have sensible defaults so jumping forward looks realistic
+    ensureReg1UpTo('terms');
+    if (!document.getElementById('inputShopName').value.trim()) {
+      document.getElementById('inputShopName').value = state.shopName;
+      updateShopSlug(state.shopName);
+    }
+    if (!document.getElementById('selectRegion').value) {
+      document.getElementById('selectRegion').value = state.region;
+    }
+    syncCredentialsToScreens();
+    document.getElementById('hgChaptersPopover').classList.remove('is-open');
+    renderStep(idx);
+  }
+}
+
+function renderChaptersUI() {
+  const currentChapter = CHAPTERS[STEPS[state.stepIndex].chapter];
+  document.getElementById('hgChaptersPillLabel').textContent = `${currentChapter.icon} ${currentChapter.short}`;
+
+  const remaining = CHAPTERS.length - state.visitedChapters.size;
+  const badge = document.getElementById('hgChaptersBadge');
+  if (remaining > 0) {
+    badge.textContent = remaining;
+    badge.classList.remove('is-hidden');
+  } else {
+    badge.classList.add('is-hidden');
+  }
+
+  const doneCount = Math.max(state.completedChapters.size, state.visitedChapters.size);
+  document.getElementById('hgChaptersCount').textContent = `${doneCount} / ${CHAPTERS.length}`;
+  document.getElementById('hgChaptersBarFill').style.width = `${(doneCount / CHAPTERS.length) * 100}%`;
+
+  const list = document.getElementById('hgChaptersList');
+  list.innerHTML = CHAPTERS.map((c) => {
+    const isCurrent = c.id === currentChapter.id;
+    const isDone = state.completedChapters.has(c.id);
+    return `
+      <li>
+        <button type="button" class="hg-chapter-item ${isCurrent ? 'is-current' : ''} ${isDone ? 'is-done' : ''}" data-chapter="${c.id}">
+          <span class="hg-chapter-check">${isDone ? '✓' : ''}</span>
+          <span>${c.icon} ${c.title}</span>
+        </button>
+      </li>
+    `;
+  }).join('');
+
+  list.querySelectorAll('.hg-chapter-item').forEach((btn) => {
+    btn.addEventListener('click', () => jumpToChapter(Number(btn.dataset.chapter)));
+  });
+}
+
+function restartTour() {
+  state.visitedChapters = new Set([0]);
+  state.completedChapters = new Set();
+  document.getElementById('inputFullname').value = '';
+  document.getElementById('inputPhone').value = '';
+  document.getElementById('inputPassword').value = '';
+  document.getElementById('inputCaptcha').value = '';
+  document.getElementById('inputTerms').checked = false;
+  document.getElementById('inputShopName').value = '';
+  document.getElementById('selectRegion').value = '';
+  document.getElementById('subdomainPreview').style.display = 'none';
+  document.getElementById('btnSubmitReg3').disabled = true;
+  document.getElementById('inputLoginUser').value = '';
+  document.getElementById('inputLoginPass').value = '';
+  renderStep(0);
+}
+
+// ==========================================================================
+// WIRE UP ALL REAL INTERACTIONS
+// ==========================================================================
+function init() {
+  drawCaptcha(state.captchaCode);
+  renderDashboardChart('day');
+  scaleStage();
+  window.addEventListener('resize', scaleStage);
+
+  // Chrome Bar Controls
+  document.getElementById('chromePrev').addEventListener('click', prevStep);
+  document.getElementById('chromeNext').addEventListener('click', nextStep);
+  document.getElementById('chromeRestart').addEventListener('click', restartTour);
+  document.getElementById('chromeCopyLink').addEventListener('click', () => {
+    navigator.clipboard?.writeText(window.location.href).catch(() => {});
+    showToast('Đã sao chép liên kết hướng dẫn!');
+  });
+  document.getElementById('chromeFullscreen').addEventListener('click', () => {
+    const frame = document.getElementById('hgFrame');
+    if (!document.fullscreenElement) {
+      frame.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.();
+    }
+  });
+
+  // Beacon Click Advances Step
+  document.getElementById('hgBeacon').addEventListener('click', nextStep);
+
+  // Event delegation for Popover prev/next buttons (zero race condition)
+  document.getElementById('hgPopoverControls').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn || btn.disabled) return;
+    if (btn.dataset.action === 'prev') prevStep();
+    if (btn.dataset.action === 'next') nextStep();
+  });
+
+  // Re-align overlay if fonts finish loading or window resizes
+  document.fonts?.ready.then(() => positionOverlayForStep(STEPS[state.stepIndex], state.stepIndex));
+  window.addEventListener('resize', () => positionOverlayForStep(STEPS[state.stepIndex], state.stepIndex));
+
+  // Chapters Pill Toggle
+  document.getElementById('hgChaptersPill').addEventListener('click', () => {
+    document.getElementById('hgChaptersPopover').classList.toggle('is-open');
+  });
+
+  // Complete Modal Buttons
+  document.getElementById('btnRestartTour').addEventListener('click', restartTour);
+  document.getElementById('btnExploreDashboard').addEventListener('click', () => {
+    document.getElementById('hgCompleteModal').classList.remove('is-open');
+  });
+
+  // Below-fold "More Demos" Cards
+  document.querySelectorAll('.more-demo-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      jumpToChapter(Number(card.dataset.jumpChapter));
+      document.getElementById('hgFrame').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  // Real KiotViet Screen Interactions
+  document.getElementById('btnHeroTryFree').addEventListener('click', () => renderStep(1));
+  document.getElementById('btnHomeRegister').addEventListener('click', () => renderStep(1));
+  document.getElementById('btnHomeLogin').addEventListener('click', () => jumpToChapter(3));
+  document.getElementById('btnCloseReg1').addEventListener('click', () => renderStep(0));
+  document.getElementById('btnSubmitReg1').addEventListener('click', () => nextStep());
+  document.getElementById('btnBackReg2').addEventListener('click', () => renderStep(5));
+  document.getElementById('btnBackReg3').addEventListener('click', () => renderStep(6));
+  document.getElementById('btnChangeIndustry').addEventListener('click', () => renderStep(6));
+  document.getElementById('btnSubmitReg3').addEventListener('click', () => nextStep());
+  document.getElementById('btnStartManage').addEventListener('click', () => nextStep());
+  document.getElementById('btnLoginManage').addEventListener('click', () => nextStep());
+  document.getElementById('btnLoginPos').addEventListener('click', () => nextStep());
+  document.getElementById('btnFinishOnboarding').addEventListener('click', () => nextStep());
+
+  // Industry items
+  document.querySelectorAll('.kv-ind-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.industry = btn.dataset.industry || btn.textContent.trim();
+      renderStep(7);
+    });
+  });
+
+  // Live Input Syncing
+  document.getElementById('inputFullname').addEventListener('input', (e) => {
+    state.fullname = e.target.value.trim() || 'Nguyễn Văn An';
+  });
+  document.getElementById('inputPhone').addEventListener('input', (e) => {
+    state.phone = e.target.value.trim() || '0942967620';
+  });
+  document.getElementById('inputPassword').addEventListener('input', (e) => {
+    state.password = e.target.value.trim() || 'KiotViet@123';
+  });
+  document.getElementById('inputShopName').addEventListener('input', (e) => {
+    updateShopSlug(e.target.value);
+  });
+  document.getElementById('selectRegion').addEventListener('change', (e) => {
+    state.region = e.target.value || 'Thành phố Hà Nội';
+    updateReg3ButtonState();
+  });
+
+  // Password toggles
+  document.getElementById('toggleRegPass').addEventListener('click', () => {
+    const inp = document.getElementById('inputPassword');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+  document.getElementById('toggleLoginPass').addEventListener('click', () => {
+    const inp = document.getElementById('inputLoginPass');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+
+  // Refresh CAPTCHA
+  document.getElementById('btnRefreshCaptcha').addEventListener('click', () => {
+    state.captchaCode = String(Math.floor(1000 + Math.random() * 9000));
+    drawCaptcha(state.captchaCode);
+  });
+
+  // Copy credential buttons
+  document.querySelectorAll('.kv-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = document.getElementById(btn.dataset.copy).textContent;
+      navigator.clipboard?.writeText(val).catch(() => {});
+      showToast(`Đã sao chép: ${val}`);
+    });
+  });
+
+  // Onboarding options
+  document.querySelectorAll('.kv-onb-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.kv-onb-opt').forEach((b) => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+    });
+  });
+
+  // Dashboard chart tabs
+  document.querySelectorAll('.kv-chart-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.kv-chart-tab').forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      renderDashboardChart(tab.dataset.chart);
+    });
+  });
+
+  // Keyboard Navigation
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        nextStep();
+      }
+      return;
+    }
+    if (e.key === 'ArrowRight') nextStep();
+    if (e.key === 'ArrowLeft') prevStep();
+  });
+
+  // Start at Step 0
+  renderStep(0);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
